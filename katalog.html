@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GlowBeauty Store | Katalog</title>
+  <script>if (!localStorage.getItem("glowbeauty-session")) { window.location.replace("login.html"); }</script><script src="js/auth.js" defer></script><link rel="stylesheet" href="css/style.css">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/products.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+<header class="site-header"><nav class="navbar container" aria-label="Navigasi utama">
+  <a class="logo" href="index.html">Glow<span>Beauty</span>.</a><button class="menu-toggle" aria-label="Buka menu">☰</button>
+  <div class="nav-links"><a href="index.html">Beranda</a><a class="active" href="katalog.html">Katalog</a><a href="keranjang.html">Keranjang <span class="cart-count" id="cartCount">0</span></a></div>
+</nav></header>
+
+<main class="container page-main">
+  <div class="page-title"><span class="eyebrow">DISCOVER YOUR FAVORITES</span><h1>Katalog Produk</h1><p>Pilih produk kecantikan yang sesuai dengan kebutuhanmu.</p></div>
+  <section class="catalog-toolbar" aria-label="Pencarian dan filter produk">
+    <label class="search-box"><span>⌕</span><input type="search" id="searchInput" placeholder="Cari nama produk..." aria-label="Cari produk"></label>
+    <select id="categoryFilter" aria-label="Filter kategori">
+      <option value="Semua">Semua kategori</option><option value="Skincare">Skincare</option><option value="Makeup">Makeup</option><option value="Parfum">Parfum</option><option value="Bodycare">Body Care</option>
+    </select>
+    <select id="sortFilter" aria-label="Urutkan produk"><option value="default">Urutkan: Default</option><option value="low">Harga terendah</option><option value="high">Harga tertinggi</option><option value="name">Nama A-Z</option></select>
+  </section>
+  <p class="result-info" id="resultInfo"></p>
+  <section class="product-grid catalog-grid" id="productList" aria-live="polite"></section>
+</main>
+
+<footer class="footer"><div class="container footer-inner"><a class="logo" href="index.html">Glow<span>Beauty</span>.</a><p>© 2026 GlowBeauty Store.</p><a href="keranjang.html">Lihat keranjang →</a></div></footer>
+</body>
+</html>

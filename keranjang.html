@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GlowBeauty Store | Keranjang & Pemesanan</title>
+  <script>if (!localStorage.getItem("glowbeauty-session")) { window.location.replace("login.html"); }</script><script src="js/auth.js" defer></script><link rel="stylesheet" href="css/style.css">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/products.js" defer></script>
+  <script src="js/cart.js" defer></script>
+</head>
+<body>
+<header class="site-header"><nav class="navbar container" aria-label="Navigasi utama">
+  <a class="logo" href="index.html">Glow<span>Beauty</span>.</a><button class="menu-toggle" aria-label="Buka menu">☰</button>
+  <div class="nav-links"><a href="index.html">Beranda</a><a href="katalog.html">Katalog</a><a class="active" href="keranjang.html">Keranjang <span class="cart-count" id="cartCount">0</span></a></div>
+</nav></header>
+
+<main class="container page-main">
+  <div class="page-title"><span class="eyebrow">YOUR SHOPPING BAG</span><h1>Keranjang Belanja</h1><p>Periksa kembali produk pilihanmu sebelum melakukan pemesanan.</p></div>
+  <div class="checkout-layout">
+    <section class="cart-panel">
+      <div class="panel-heading"><h2>Produk pilihanmu</h2><span id="cartItemLabel">0 produk</span></div>
+      <div id="cartItems"></div>
+      <a class="back-link" href="katalog.html">← Lanjutkan belanja</a>
+    </section>
+    <aside class="summary-panel">
+      <h2>Ringkasan Pesanan</h2>
+      <div class="summary-line"><span>Subtotal</span><strong id="subtotal">Rp0</strong></div>
+      <div class="summary-line"><span>Pengiriman</span><strong>Gratis</strong></div>
+      <div class="summary-total"><span>Total</span><strong id="grandTotal">Rp0</strong></div>
+      <p class="small-muted">Biaya pengiriman pada simulasi ini gratis.</p>
+      <button class="btn btn-primary btn-block" id="checkoutButton">Lanjut ke Pemesanan</button>
+    </aside>
+  </div>
+
+  <section class="order-section" id="orderSection">
+    <div class="panel-heading"><div><span class="eyebrow">ALMOST THERE</span><h2>Form Pemesanan</h2></div><span class="secure-label">Data pemesan</span></div>
+    <form id="orderForm" novalidate>
+      <div class="form-grid">
+        <div class="form-field"><label for="customerName">Nama lengkap *</label><input id="customerName" name="customerName" type="text" placeholder="Masukkan nama lengkap" required minlength="3"><small class="error-message"></small></div>
+        <div class="form-field"><label for="customerPhone">Nomor WhatsApp *</label><input id="customerPhone" name="customerPhone" type="tel" placeholder="Contoh: 081234567890" required><small class="error-message"></small></div>
+        <div class="form-field full-field"><label for="customerAddress">Alamat lengkap *</label><textarea id="customerAddress" name="customerAddress" rows="3" placeholder="Nama jalan, nomor rumah, kecamatan, kota..." required minlength="10"></textarea><small class="error-message"></small></div>
+        <div class="form-field full-field"><label for="paymentMethod">Metode pembayaran *</label><select id="paymentMethod" required><option value="">Pilih metode pembayaran</option><option value="Transfer Bank">Transfer Bank</option><option value="COD">Bayar di Tempat (COD)</option><option value="E-Wallet">E-Wallet</option></select><small class="error-message"></small></div>
+      </div>
+      <button class="btn btn-primary" type="submit">Buat Pesanan</button>
+      <p class="form-note">* Website ini merupakan simulasi pemesanan untuk keperluan project.</p>
+      <div id="orderMessage" class="order-message" role="status"></div>
+    </form>
+  </section>
+</main>
+<footer class="footer"><div class="container footer-inner"><a class="logo" href="index.html">Glow<span>Beauty</span>.</a><p>© 2026 GlowBeauty Store.</p><a href="index.html">Kembali ke beranda</a></div></footer>
+<script>
+  // jQuery digunakan untuk animasi scroll menuju form checkout.
+  $(function () {
+    $("#checkoutButton").on("click", function () {
+      if (document.querySelectorAll(".cart-row").length === 0) {
+        alert("Keranjang masih kosong. Silakan pilih produk terlebih dahulu.");
+        return;
+      }
+      $("#orderSection").slideDown(350);
+      $("html, body").animate({ scrollTop: $("#orderSection").offset().top - 20 }, 500);
+    });
+  });
+</script>
+</body>
+</html>

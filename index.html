@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="GlowBeauty Store - toko kosmetik dan skincare online.">
+  <title>GlowBeauty Store | Beranda</title>
+  <script>if (!localStorage.getItem("glowbeauty-session")) { window.location.replace("login.html"); }</script><script src="js/auth.js" defer></script><link rel="stylesheet" href="css/style.css">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/products.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+<header class="site-header">
+  <nav class="navbar container" aria-label="Navigasi utama">
+    <a class="logo" href="index.html">Glow<span>Beauty</span>.</a>
+    <button class="menu-toggle" aria-label="Buka menu">☰</button>
+    <div class="nav-links">
+      <a class="active" href="index.html">Beranda</a>
+      <a href="katalog.html">Katalog</a>
+      <a href="keranjang.html">Keranjang <span class="cart-count" id="cartCount">0</span></a>
+    <button class="logout-button" type="button">Logout</button></div>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="container hero-content">
+      <div class="hero-copy">
+        <span class="eyebrow">YOUR BEAUTY, YOUR CONFIDENCE</span>
+        <h1>Temukan pesona cantik <span>versi dirimu.</span></h1>
+        <p>Lengkapi kebutuhan skincare dan makeup pilihanmu. Produk kecantikan favorit, sekarang lebih mudah dalam satu tempat.</p>
+        <a class="btn btn-primary" href="katalog.html">Belanja Sekarang <span>→</span></a>
+        <div class="hero-note">♡ Pilihan produk untuk menemani hari-harimu</div>
+      </div>
+      <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=900&q=85" alt="Koleksi produk kosmetik dan skincare">
+        <div class="floating-card"><strong>Beauty Essentials</strong><small>Glow every day ✨</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section container">
+    <div class="section-heading">
+      <div><span class="eyebrow">PILIH SESUAI KEBUTUHAN</span><h2>Kategori favorit</h2></div>
+      <a class="text-link" href="katalog.html">Lihat semua produk →</a>
+    </div>
+    <div class="category-grid">
+      <a class="category-card" href="katalog.html?kategori=Skincare"><span class="category-icon">🧴</span><h3>Skincare</h3><p>Rawat kulitmu setiap hari</p></a>
+      <a class="category-card" href="katalog.html?kategori=Makeup"><span class="category-icon">💄</span><h3>Makeup</h3><p>Tampil percaya diri</p></a>
+      <a class="category-card" href="katalog.html?kategori=Parfum"><span class="category-icon">🌷</span><h3>Parfum</h3><p>Wangi sepanjang hari</p></a>
+      <a class="category-card" href="katalog.html?kategori=Bodycare"><span class="category-icon">🫧</span><h3>Body Care</h3><p>Perawatan dari kepala hingga kaki</p></a>
+    </div>
+  </section>
+
+  <section class="section soft-section">
+    <div class="container">
+      <div class="section-heading">
+        <div><span class="eyebrow">BEST SELLER</span><h2>Produk pilihan</h2></div>
+        <a class="text-link" href="katalog.html">Jelajahi katalog →</a>
+      </div>
+      <div class="product-grid" id="featuredProducts"></div>
+    </div>
+  </section>
+
+  <section class="promo container">
+    <div><span class="eyebrow">A LITTLE TREAT FOR YOU</span><h2>Waktunya manjakan dirimu.</h2><p>Temukan produk yang cocok untuk rutinitas kecantikanmu.</p></div>
+    <a class="btn btn-light" href="katalog.html">Mulai Belanja →</a>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner"><a class="logo" href="index.html">Glow<span>Beauty</span>.</a><p>© 2026 GlowBeauty Store. Beauty starts with you.</p><a href="katalog.html">Belanja produk</a></div>
+</footer>
+</body>
+</html>
